@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<title>Контакти</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Контакти</h1>
+<nav>
+<a href="index.html">Начало</a>
+<a href="charts.html">Графики</a>
+<a href="contacts.html">Контакти</a>
+<a href="author.html">Автор</a>
+</nav>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Свържете се с автора</h2>
+
+<p>
+Настоящата страница предоставя възможност за осъществяване на връзка
+с автора на дипломния проект. Комуникацията с потребителите е важен
+елемент от всяка онлайн платформа, тъй като позволява обратна връзка,
+подобряване на услугите и изграждане на доверие.
+</p>
+
+<p>
+Контактната форма е създадена с цел улесняване на комуникацията,
+като позволява бързо изпращане на съобщения чрез електронна поща.
+</p>
+
+<h3>Данни за контакт</h3>
+
+<table>
+<tr><td>Имейл</td><td>preslavaa3101@gmail.com</td></tr>
+<tr><td>Град</td><td>Варна</td></tr>
+</table>
+
+<h3>Контактна форма</h3>
+
+<p>
+Моля, попълнете всички полета. При натискане на бутона "Изпрати"
+ще се отвори вашият имейл клиент, откъдето може да изпратите съобщението.
+</p>
+
+<form onsubmit="sendEmail(event)">
+
+<input type="text" id="name" placeholder="Вашето име" required>
+
+<input type="email" id="email" placeholder="Вашият имейл" required>
+
+<textarea id="message" rows="6" placeholder="Вашето съобщение" required></textarea>
+
+<button type="submit">Изпрати</button>
+
+</form>
+
+<script>
+function sendEmail(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+
+    let subject = "Съобщение от сайт";
+    let body = "Име: " + name + "%0D%0A" +
+               "Имейл: " + email + "%0D%0A%0D%0A" +
+               message;
+
+    let gmailLink = "https://mail.google.com/mail/?view=cm&fs=1&to=PRESLAVAA3101@gmail.com&su=" 
+                    + subject + "&body=" + body;
+
+    window.open(gmailLink, "_blank");
+}
+</script>
+
+<h3>Значение на комуникацията</h3>
+
+<p>
+Ефективната комуникация води до по-добра удовлетвореност на клиентите.
+</p>
+
+<img src="contact.jpg">
+
+</div>
+
+</div>
+
+<footer>© 2026 Дипломен проект</footer>
+
+</body>
+</html>

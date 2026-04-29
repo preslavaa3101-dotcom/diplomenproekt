@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<title>Графики</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+.chart-box {
+    max-width: 600px;
+    margin: 40px auto;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Финансов анализ</h1>
+<nav>
+<a href="index.html">Начало</a>
+<a href="charts.html">Графики</a>
+<a href="contacts.html">Контакти</a>
+<a href="author.html">Автор</a>
+</nav>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Приходи, разходи и печалба</h2>
+
+<p>
+Графиката представя обобщен финансов резултат на онлайн магазина. 
+Ясно се вижда положителната разлика между приходите и разходите, 
+което показва ефективно управление на дейността.
+</p>
+
+<div class="chart-box">
+<canvas id="barChart"></canvas>
+</div>
+</div>
+
+<div class="card">
+<h2>Структура на разходите</h2>
+
+<p>
+Разходите са разпределени по основни категории. Най-голям дял заемат 
+разходите за стоки, което е характерно за търговските предприятия.
+</p>
+
+<div class="chart-box">
+<canvas id="pieChart"></canvas>
+</div>
+</div>
+
+<div class="card">
+<h2>Развитие на приходите по месеци</h2>
+
+<p>
+Графиката показва тенденция на нарастване на приходите, което е 
+показател за развитие и разширяване на онлайн бизнеса.
+</p>
+
+<div class="chart-box">
+<canvas id="lineChart"></canvas>
+</div>
+</div>
+
+<div class="card">
+<h2>Себестойност на продукт</h2>
+
+<p>
+Диаграмата представя структурата на себестойността на един продукт, 
+което подпомага процеса на ценообразуване и контрол на разходите.
+</p>
+
+<div class="chart-box">
+<canvas id="costChart"></canvas>
+</div>
+</div>
+
+</div>
+
+<script>
+
+// Бар графика
+new Chart(document.getElementById('barChart'), {
+type: 'bar',
+data: {
+labels: ['Приходи','Разходи','Печалба'],
+datasets: [{
+label: 'Сума (€)',
+data: [15000, 8000, 7000]
+}]
+},
+options: {
+plugins: {
+title: {
+display: true,
+text: 'Финансов резултат'
+}
+},
+responsive: true
+}
+});
+
+// Кръгова диаграма (разходи)
+new Chart(document.getElementById('pieChart'), {
+type: 'doughnut',
+data: {
+labels: ['Стоки','Маркетинг','Транспорт','Такси','Други'],
+datasets: [{
+data: [60,15,10,10,5]
+}]
+},
+options: {
+plugins: {
+title: {
+display: true,
+text: 'Разпределение на разходите (%)'
+}
+}
+}
+});
+
+// Линейна графика
+new Chart(document.getElementById('lineChart'), {
+type: 'line',
+data: {
+labels: ['Ян','Фев','Мар','Апр','Май','Юни'],
+datasets: [{
+label: 'Приходи (€)',
+data: [2000,3500,5000,7500,10000,15000],
+fill: false,
+tension: 0.3
+}]
+},
+options: {
+plugins: {
+title: {
+display: true,
+text: 'Месечни приходи'
+}
+}
+}
+});
+
+// Себестойност
+new Chart(document.getElementById('costChart'), {
+type: 'pie',
+data: {
+labels: ['Покупна цена','Транспорт','Маркетинг','Такси'],
+datasets: [{
+data: [65,15,10,10]
+}]
+},
+options: {
+plugins: {
+title: {
+display: true,
+text: 'Структура на себестойността'
+}
+}
+}
+});
+
+</script>
+
+<footer>© 2026 Дипломен проект</footer>
+
+</body>
+</html>
